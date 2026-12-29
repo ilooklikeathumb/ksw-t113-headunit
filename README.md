@@ -26,7 +26,8 @@ A4 2013-2016 version on the left.*
 | Wi-Fi / Bluetooth | Realtek RTL8733BS |
 | System | Linux 5.4.61, musl, Android-style logging and adb |
 | Screens | FlyThings `zkgui`; layouts are `.ftu` files, the logic is in `libzkgui.so` |
-| Phone link | Luyang `lylink` |
+| Phone connection | Android Auto, CarPlay, AirPlay, Miracast, HiCar and CarLife are in the firmware. We have only used wireless Android Auto |
+| Phone software | Luyang `lylink`, the vendor's program that runs those connections |
 | Car data | A separate microcontroller (MCU) reads CAN and passes messages to Linux over a serial port |
 
 Versions on our unit (Settings → SystemInfo): OS `20260109-57C53C4F-LVDS8.8`, App `AD-Ge-20261009_151844`,
@@ -51,14 +52,18 @@ MCU `881670tKSW-ADg-FLU-ZK-261016`.
 - [Settings, car profiles and USB stick files](docs/settings-and-usb.md)
 - [How we worked it out](docs/methods.md)
 
-## Before you connect it to Wi-Fi
+## Network and privacy: what we know and don't
 
-- **Root adb is open on port 5555 with no password [unit].** Anyone on the same network as the unit has full control of it.
-- **It contains an Adups update client [code].** Its settings include forced download and forced install. In a 10-minute
-  capture without internet, the unit asked for nothing when it booted or joined Wi-Fi. Pressing "Check for update" made it look up
-  `iotapi.abupdate.com` **[unit]**. We haven't tested what it does with internet access.
-- The kernel has no firewall support **[code]**, so the unit can't block this itself. Keep it off networks with internet.
+- **Through your phone: not tested.** With Android Auto or CarPlay, the unit is connected to a phone that usually has internet. We did not
+  capture that link, so we can't say whether the unit sends anything out through the phone.
+- **On its own Wi-Fi connection:** in a 10-minute capture on a hotspot without internet, it asked for nothing when it booted or joined.
+  Pressing "Check for update" made it look up `iotapi.abupdate.com` **[unit]**. What it does with real internet is untested.
+- **It contains an Adups update client [code]**, whose settings include forced download and forced install.
+- **Root adb is open on port 5555 with no password [unit].** Anyone on the same network as the unit has full control of it. That is the
+  reason to keep it off home or shared Wi-Fi. Doing so does not settle the phone question above.
 - It asks the phone for contacts and call history over Bluetooth. You can refuse this in the phone's Bluetooth settings.
+
+**Help wanted:** a capture of the traffic between the unit and a phone while Android Auto or CarPlay is running.
 
 ## Status
 
