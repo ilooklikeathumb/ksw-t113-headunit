@@ -1,7 +1,7 @@
 # KSW / Luyang T113 Linux head unit: notes and methods
 
 Notes on an aftermarket **Linux** screen for cars that keep their factory radio. It sits between the radio and the display and adds
-wireless Android Auto and CarPlay (we have only used Android Auto). It is not an Android tablet, so most guides for "KSW" Android screens don't apply.
+wireless Android Auto and CarPlay. It is not an Android tablet, so most guides for "KSW" Android screens don't apply.
 
 This first release covers what the unit is, how to get a shell, how to back it up, and how to read the car data it receives.
 Our screen modifications come later. Corrections and reports from other units are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -26,7 +26,7 @@ A4 2013-2016 version on the left.*
 | Wi-Fi / Bluetooth | Realtek RTL8733BS |
 | System | Linux 5.4.61, musl, Android-style logging and adb |
 | Screens | FlyThings `zkgui`; layouts are `.ftu` files, the logic is in `libzkgui.so` |
-| Phone connection | Android Auto, CarPlay, AirPlay, Miracast, HiCar and CarLife are in the firmware. We have only used wireless Android Auto |
+| Phone connection | Android Auto, CarPlay, AirPlay, Miracast, HiCar and CarLife are in the firmware |
 | Phone software | Luyang `lylink`, the vendor's program that runs those connections |
 | Car data | A separate microcontroller (MCU) reads CAN and passes messages to Linux over a serial port |
 
