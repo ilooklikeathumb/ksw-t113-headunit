@@ -1,0 +1,10 @@
+# Never commit firmware, dumps or raw logs
+*.img
+*.sqsh
+*.bin
+*.so
+*.pcap
+*.log
+logcat*
+zkapp.cfg
+bt_conf.ini
