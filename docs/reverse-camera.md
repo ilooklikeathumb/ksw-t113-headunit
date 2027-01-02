@@ -30,19 +30,26 @@ we have not confirmed the pin numbers on our car:
 Use this wire only to switch a relay, not to power the camera. Afterwards, check that the reverse light still works and the cluster shows no
 bulb fault. One owner in that thread got both problems, with a relay connected, until the wire was taken off again.
 
-## Relay wiring
+## Relay wiring [unit]
 
-This was our plan, using the right tail light. The camera works, but we did not trace the finished wiring wire by wire.
+This is how our car is wired, using the right tail light:
 
 | Relay pin | Goes to |
 |---|---|
 | 86 | reverse light wire (right side, black/white) |
 | 85 | ground, together with the camera's black wire |
-| 30 | **fused** 12 V in the trunk |
-| 87 | camera's red power wire, and through the camera cable's trigger wire to the screen's **brown** wire |
+| 30 | **fused** 12 V in the trunk, for example an add-a-fuse tap in the trunk fuse panel |
+| 87 | red wire at the trunk end of the camera's extension cable |
+
+At the screen, two connections: the cable's thin yellow wire to the screen's **brown** wire, and the cable's RCA to the yellow RCA.
+
+In our cable the thin yellow wire and the red wire are joined inside (checked with a meter), so the relay powers the camera and triggers the
+screen together. Check yours the same way; cables differ.
 
 Use a normally open relay: 30 and 87 connect only while in reverse. If yours has a diode across the coil, 85 and 86 must go the right way
-round. On our camera cable the trigger wire is the thin yellow one at the screen end; yours may differ.
+round.
+Audi's own 373 (8D0 951 253 A) and 643 (8K0 951 253) relays both have the same replacement part, 4H0 951 253 A. The diagram on our 373 shows a
+normally open contact and a resistor across the coil, no diode.
 
 ## Settings in the factory menu
 
