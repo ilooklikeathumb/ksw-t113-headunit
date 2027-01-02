@@ -20,10 +20,13 @@ connected**, so check ground and voltage yourself before attaching anything.
 
 | Ref | Printed | What it may be |
 |---|---|---|
-| J13 | `RST`, `GND`, `?IO`, the rest hidden by a cable | MCU debug port **[guess]** |
+| J13 | `RST`, `GND`, the rest hidden by a cable | built-in microphone and reset button; its red ribbon runs to those two openings on the front |
+| CON1, empty | 咪头复位座 (mic capsule and reset socket), `MIC+ MIC- RST GND` | same job as J13 with another plug **[guess]** |
 | J2, two bare pads by U7 | `RX`, `TX` | Linux serial console, 3.3 V **[guess]** |
 | J9, not fitted | 外置串口接口 (external serial port), `GND TX RX 5V` | which serial port is unknown |
 | FPC1 | 烧录座子 (programming socket) | pinout unknown |
 | CON4, not fitted | 外挂鼠标接口 (external mouse), `GND VCC KEY` and one unclear | |
 
-The MCU firmware has not been read. A clear photo of the full U14 marking or the J13 labels would help.
+**Correction, 2 January 2027:** this page first guessed that J13 was the MCU's debug port. It isn't. We don't know where that port is.
+
+The MCU firmware has not been read. A clear photo of the full U14 marking would help.

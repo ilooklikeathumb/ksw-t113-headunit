@@ -49,7 +49,7 @@ MCU `881670tKSW-ADg-FLU-ZK-261016`.
 
 - [Shell access and full backup](docs/access-and-backup.md): do this before changing anything
 - [Messages from the MCU](docs/mcu-messages.md): doors, speed, rpm, temperature, wheel keys
-- [Settings, car profiles and USB stick files](docs/settings-and-usb.md)
+- [Settings, car profiles, microphones and USB stick files](docs/settings-and-usb.md)
 - [Adding a reverse camera](docs/reverse-camera.md): wires, signal type, gear setting
 - [Mainboard](docs/mainboard.md): chips, connectors and pads
 - [How we worked it out](docs/methods.md)

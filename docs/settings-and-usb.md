@@ -52,6 +52,27 @@ anything, and change one option at a time.
 Two buttons under Settings → SystemInfo to leave alone: **"MCU Update"** flashes the MCU from a USB stick, and **"Check"** next to the app
 version contacts the update server if the unit has internet.
 
+## Two microphones
+
+The unit can use either of two microphones:
+
+| Microphone | Where |
+|---|---|
+| built-in | behind the small opening next to the reset button, on the front **[unit]** |
+| external | the kit's microphone, on the 3.5 mm jack labelled MIC on the harness **[unit]**. Ours is mounted in the overhead console |
+
+**"MIC Selection"** in the factory menu chooses between External and Internal (`micType` in `zkapp.cfg`: 0 external, 1 internal). Linux only
+passes the choice to the MCU and always records the same voice input **[code]**, so any switching happens outside Linux. They are
+alternatives: the second channel it records is for echo cancelling, not a second voice microphone **[code]**.
+
+**Not settled: whether the setting really switches them.** Ours was last read as External, yet on a call, tapping the built-in microphone
+sounded louder to the other person than tapping the external one. We haven't yet compared both settings.
+
+To check yours, call your own voicemail through the unit, tap each microphone and say a sentence, then repeat on the other setting. Judge by the
+sentence, because taps also travel through the plastic. Results are welcome as an issue.
+
+"Mic Gain" under Settings → Sound affects Android Auto and CarPlay voice **[code]**. We found no link from it to ordinary Bluetooth calls.
+
 ## Files the unit looks for on a USB stick
 
 Use FAT32 on an MBR partition table. Files go in the root unless a folder is given.
