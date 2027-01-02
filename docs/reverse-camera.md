@@ -38,7 +38,7 @@ This is how our car is wired, using the right tail light:
 |---|---|
 | 86 | reverse light wire (right side, black/white) |
 | 85 | ground, together with the camera's black wire |
-| 30 | **fused** 12 V in the trunk, for example an add-a-fuse tap in the trunk fuse panel |
+| 30 | **fused** 12 V from the trunk fuse panel, with an add-a-fuse tap |
 | 87 | red wire at the trunk end of the camera's extension cable |
 
 At the screen, two connections: the cable's thin yellow wire to the screen's **brown** wire, and the cable's RCA to the yellow RCA.
@@ -46,10 +46,11 @@ At the screen, two connections: the cable's thin yellow wire to the screen's **b
 In our cable the thin yellow wire and the red wire are joined inside (checked with a meter), so the relay powers the camera and triggers the
 screen together. Check yours the same way; cables differ.
 
-Use a normally open relay: 30 and 87 connect only while in reverse. If yours has a diode across the coil, 85 and 86 must go the right way
-round.
-Audi's own 373 (8D0 951 253 A) and 643 (8K0 951 253) relays both have the same replacement part, 4H0 951 253 A. The diagram on our 373 shows a
-normally open contact and a resistor across the coil, no diode.
+Both fuse rails in our trunk have constant 12 V, even with the key off, so any slot works. The camera still only gets power in reverse,
+because the relay switches it.
+
+**Any generic 4-pin 12 V relay will do**, as long as it is normally open: 30 and 87 connect only while in reverse. Ours came from a parts bin.
+If yours has a diode across the coil, 85 and 86 must go the right way round.
 
 ## Settings in the factory menu
 
