@@ -40,7 +40,7 @@ Two numbers choose the car: `canProtocolSelection` and `carTypeSelection`. The f
 Bold = how our A4 B8.5 Concert unit shipped. It works, although the list has no entry for that car. If yours works, leave it alone.
 
 **False reverse screen on a manual car [unit]:** with Gear Protocol on "Manual Gear", our unit jumped to the reverse camera while
-driving. "Automatic Gear 2" stopped it.
+driving. "Automatic Gear 2" stopped it, and is also the setting that works with a [reverse camera](reverse-camera.md).
 
 ## Factory menu [unit]
 

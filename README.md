@@ -28,7 +28,7 @@ A4 2013-2016 version on the left.*
 | Screens | FlyThings `zkgui`; layouts are `.ftu` files, the logic is in `libzkgui.so` |
 | Phone connection | Android Auto, CarPlay, AirPlay, Miracast, HiCar and CarLife are in the firmware |
 | Phone software | Luyang `lylink`, the vendor's program that runs those connections |
-| Car data | A separate microcontroller (MCU) reads CAN and passes messages to Linux over a serial port |
+| Car data | A separate microcontroller (MCU, an Artery AT32) reads CAN and passes messages to Linux over a serial port |
 
 Versions on our unit (Settings → SystemInfo): OS `20260109-57C53C4F-LVDS8.8`, App `AD-Ge-20261009_151844`,
 MCU `881670tKSW-ADg-FLU-ZK-261016`.
@@ -50,12 +50,16 @@ MCU `881670tKSW-ADg-FLU-ZK-261016`.
 - [Shell access and full backup](docs/access-and-backup.md): do this before changing anything
 - [Messages from the MCU](docs/mcu-messages.md): doors, speed, rpm, temperature, wheel keys
 - [Settings, car profiles and USB stick files](docs/settings-and-usb.md)
+- [Adding a reverse camera](docs/reverse-camera.md): wires, signal type, gear setting
+- [Mainboard](docs/mainboard.md): chips, connectors and pads
 - [How we worked it out](docs/methods.md)
 
 ## Network and privacy: what we know and don't
 
-- **Through your phone: not tested.** With Android Auto or CarPlay, the unit is connected to a phone that usually has internet. We did not
-  capture that link, so we can't say whether the unit sends anything out through the phone.
+- **Through your phone: still open.** With Android Auto or CarPlay, the unit is connected to a phone that usually has internet. We looked
+  once, for about a minute, during wireless Android Auto: the main routing table had no internet route, and the only TCP connection was
+  the one to the phone **[unit]**. That doesn't rule out short bursts, or data carried inside the Android Auto or Bluetooth link,
+  which we have not captured.
 - **On its own Wi-Fi connection:** in a 10-minute capture on a hotspot without internet, it asked for nothing when it booted or joined.
   Pressing "Check for update" made it look up `iotapi.abupdate.com` **[unit]**. What it does with real internet is untested.
 - **It contains an Adups update client [code]**, whose settings include forced download and forced install.
@@ -72,7 +76,8 @@ MCU `881670tKSW-ADg-FLU-ZK-261016`.
 | Shell, full backup, unpacking the firmware | works |
 | Reading car messages | works; several fields still unknown |
 | Custom home screen, dashboard, colours, outside temperature | running in the car since December 2026; release to follow |
-| MCU firmware | not read; the chip is not identified |
+| Reverse camera | works, with guide lines that follow the steering wheel |
+| MCU firmware | not read; the chip is an Artery AT32, exact model unknown |
 | Factory knob and radio buttons | nothing reaches Linux on our car |
 
 ## Not included, on purpose

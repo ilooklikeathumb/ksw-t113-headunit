@@ -34,12 +34,15 @@ Most car data uses `cmd` = `A1`, with `d0` naming the kind.
 |---|---|---|---|
 | `10` | body | `d1` bit 3 handbrake, `d1` bit 0 headlights / night mode, `d2` bit 0 seatbelt (1 = buckled) | [unit] |
 | `12` | doors | `d1` bits: `10` front left, `20` front right, `40` rear left, `80` rear right, `04` trunk | [unit] |
-| `13` | steering angle | `d1` bit 7 direction, the rest with `d2` = angle | [code] |
+| `13` | steering angle | `d1` bit 7 direction, the rest with `d2` = angle, apparently in degrees | [unit], seen in reverse |
 | `14`, `15` | parking sensors | `d1..d4` | [code] |
 | `17` | key | `d1` key number, `d2` 1 = pressed, 0 = released | [unit] |
 | `19` | driving | see below | |
 | `1A` | screen owner | `d1` 1 = this unit, 2 = factory radio | [unit] |
 | `1C` | climate | `d3` left and `d4` right temperature: 16 + (value − 1) × 0.5 °C; `d10` what changed | left [unit], right [code] |
+
+The steering message came about every 0.2 s while the wheel was turning, and only on a change. We saw −42 to 37, not full lock, and
+haven't checked whether it is also sent when not in reverse.
 
 Driving message (`d0` = `19`, 19 data bytes):
 
@@ -69,4 +72,4 @@ That says what the MCU passes on, not what is on the car's bus.
 
 - The unknown bytes in the driving message, and the climate flag bits in `d1`, `d2`, `d5`, `d6`
 - What `/dev/ttyS4` (57600 baud, messages starting `AA B1`) is connected to
-- Which chip the MCU is
+- The exact model of the MCU, an Artery AT32 ([mainboard](mainboard.md))
