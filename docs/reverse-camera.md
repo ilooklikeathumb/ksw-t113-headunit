@@ -14,8 +14,35 @@ An aftermarket camera works on our A4 B8.5, which has a manual gearbox and no fa
 
 Names and directions are from the labels. We connected brown and the yellow RCA.
 
-Our wiring plan was a relay in the trunk, switched by the reverse light, feeding fused 12 V to the camera and to brown, so the lamp wire
-only carries the relay coil. We did not trace the finished wiring wire by wire. Check yours with a meter before connecting brown.
+## Reverse light wires at the tail lights
+
+There is no reverse wire at the screen, so the signal comes from a tail light. Colours and pins for the B8 A4, A5 and Q5 are
+from [this AudiWorld thread](https://www.audiworld.com/forums/audio-video-security-discussion-15/where-my-reverse-trigger-wire-3083705/);
+we have not confirmed the pin numbers on our car:
+
+| Side | Reverse light wire | Connector |
+|---|---|---|
+| right | **black/white** | pin 1, black 17-pin |
+| left | **plain black** | pin 14, brown 17-pin |
+
+**Check with a meter before you cut or tap:** ignition on, engine off, the wire should read about 12 V in reverse and 0 V out of reverse.
+
+Use this wire only to switch a relay, not to power the camera. Afterwards, check that the reverse light still works and the cluster shows no
+bulb fault. One owner in that thread got both problems, with a relay connected, until the wire was taken off again.
+
+## Relay wiring
+
+This was our plan, using the right tail light. The camera works, but we did not trace the finished wiring wire by wire.
+
+| Relay pin | Goes to |
+|---|---|
+| 86 | reverse light wire (right side, black/white) |
+| 85 | ground, together with the camera's black wire |
+| 30 | **fused** 12 V in the trunk |
+| 87 | camera's red power wire, and through the camera cable's trigger wire to the screen's **brown** wire |
+
+Use a normally open relay: 30 and 87 connect only while in reverse. If yours has a diode across the coil, 85 and 86 must go the right way
+round. On our camera cable the trigger wire is the thin yellow one at the screen end; yours may differ.
 
 ## Settings in the factory menu
 
